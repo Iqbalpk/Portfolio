@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case sheets — Mohamad Iqbal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&amp;family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#06060A;color:#EDEAE3;font-family:'Poppins',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#EDEAE3;text-decoration:none}
+  a:hover{color:#00AEEF}
+  img{-webkit-user-drag:none}
+  ::selection{background:#00AEEF;color:#06060A}
+  section[id]{scroll-margin-top:96px}
+  [data-allsheets]{display:none}
+</style>
+<script>
+(function(){
+  var KEY = 'iqbal:sheet';
+  function want(){
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h) return h;
+    var m = /[?&]sheet=([\w-]+)/.exec(location.search);
+    if (m) return m[1];
+    try { return sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; }
+  }
+  function apply(){
+    var secs = document.querySelectorAll('section[id]');
+    if (!secs.length) return false;
+    var id = want(), found = false, i;
+    for (i = 0; i < secs.length; i++) if (secs[i].id === id) found = true;
+    if (!found) id = '';
+    for (i = 0; i < secs.length; i++) secs[i].style.display = (!id || secs[i].id === id) ? '' : 'none';
+    var intro = document.querySelector('[data-intro]');
+    if (intro) intro.style.display = id ? 'none' : '';
+    var all = document.querySelectorAll('[data-allsheets]');
+    for (i = 0; i < all.length; i++) all[i].style.display = id ? 'inline-flex' : 'none';
+    document.documentElement.setAttribute('data-sheet', id);
+    return true;
+  }
+  function set(id){
+    try { id ? sessionStorage.setItem(KEY, id) : sessionStorage.removeItem(KEY); } catch (e) {}
+    apply();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest && ev.target.closest('a');
+    if (!a) return;
+    if (a.hasAttribute('data-allsheets')) { ev.preventDefault(); set(''); return; }
+    var hr = a.getAttribute('href') || '';
+    if (hr.charAt(0) === '#' && hr.length > 1 && document.getElementById(hr.slice(1))) { ev.preventDefault(); set(hr.slice(1)); }
+  });
+  window.addEventListener('hashchange', apply);
+  var tries = 0, iv = setInterval(function(){ apply(); if (++tries > 70) clearInterval(iv); }, 90);
+  document.addEventListener('DOMContentLoaded', apply);
+})();
+</script>
+</helmet>
+<div style="min-height:100vh;background:#06060A">
+  <header style="position:sticky;top:0;z-index:20;background:rgba(6,6,10,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(237,234,227,.1)">
+    <div style="max-width:1560px;margin:0 auto;padding:14px clamp(18px,6vw,64px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(10px,2vw,26px)">
+      <a href="Portfolio.dc.html" style="display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:10px 14px;min-height:40px;border:1px solid rgba(237,234,227,.18);border-radius:99px" style-hover="border-color:rgba(0,174,239,.6);color:#00AEEF">← Portfolio</a>
+      <a href="Case-Sheets.dc.html" data-allsheets="data-allsheets" style="align-items:center;gap:8px;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:10px 14px;min-height:40px;border:1px solid rgba(0,174,239,.45);border-radius:99px;color:#00AEEF" style-hover="background:#00AEEF;color:#06060A">All ten sheets</a>
+      <nav style="display:flex;flex-wrap:wrap;gap:6px">
+        <a href="#datanexus" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Data Nexus</a>
+        <a href="#radixhr" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">RadixHR</a>
+        <a href="#flowtrail" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Flowtrail AI</a>
+        <a href="#fitnux" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Fitnux</a>
+        <a href="#swad" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Swadh</a>
+        <a href="#csill" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">CSILL</a>
+        <a href="#assuffa" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Assuffa</a>
+        <a href="#alsaada" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Al-Sa-Ada</a>
+        <a href="#aiwa" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Aiwa</a>
+        <a href="#tungsten" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(237,234,227,.58);padding:9px 11px;min-height:38px;display:inline-flex;align-items:center;border-radius:99px" style-hover="color:#00AEEF;background:rgba(0,174,239,.1)">Tungsten</a>
+      </nav>
+    </div>
+  </header>
+
+  <div data-intro="data-intro" style="max-width:1560px;margin:0 auto;padding:clamp(48px,9vh,96px) clamp(18px,6vw,64px) clamp(30px,5vh,52px)">
+    <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">Case sheets</p>
+    <h1 style="margin:14px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(34px,5.4vw,72px);line-height:1.02;letter-spacing:-.03em;max-width:18ch">Ten brands, one sheet each.</h1>
+    <p style="margin:18px 0 0;max-width:56ch;font-size:clamp(14px,1.15vw,16px);line-height:1.75;color:rgba(237,234,227,.62);text-wrap:pretty">What the brand needed, what I made, and the work itself at full size. Each sheet opens from its card on the portfolio.</p>
+  </div>
+
+  <section id="datanexus" data-screen-label="Data Nexus Labs" style="border-top:1px solid rgba(237,234,227,.1)">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">01 — Software studio</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Data Nexus Labs</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">A brand system and a running content line for a studio that builds AI and data products. The social work turns technical objections — stalled builds, unclear ROI, lagging insight — into plain-spoken hooks a founder recognises in one scroll.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand system · Content design · Social</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Editorial typography, hook-led copy, dark UI-adjacent palette</dd>
+          </dl>
+          <a href="https://www.datanexuslabs.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">datanexuslabs.com ↗</a>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/fbc7d68c-fb34-45c7-a60c-ef8682a0fe45.jpg" alt="Data Nexus Labs — are you missing your AI edge?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/816bb38d-284b-46e9-91a0-aa0b6a53d284.jpg" alt="Data Nexus Labs — why 90% of complex apps never ship" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/f7ea5d49-cdff-4a14-a6e1-54bba293f013.jpg" alt="Data Nexus Labs — DevOps, zero drama" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/814d81fc-5d78-4f5e-91c4-a08101150e88.jpg" alt="Data Nexus Labs — is your AI investment a black hole?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/04a991a9-3332-4022-9257-804841d76619.jpg" alt="Data Nexus Labs — stop renting empty rooms" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/6dd626cd-9ede-4e74-860d-6e44d90d77ff.jpg" alt="Data Nexus Labs — data insights still lagging" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="radixhr" data-screen-label="RadixHR" style="border-top:1px solid rgba(237,234,227,.1);background:#0A0A10">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">02 — HR &amp; payroll platform</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">RadixHR</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">The largest body of work here — a campaign engine for a UAE HR platform. Every post starts from a real HR headache: an unlogged overtime claim, a contract nobody can find, an attendance record nobody trusts. Visual metaphor does the arguing, the product does the closing.</p>
+          <p style="margin:14px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">ATS-Man and the two-truck comparison push the same idea further: make the pain funny enough to share, and the fix obvious.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Campaign · Visual identity · Motion · Social</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer — concept to final art</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Compositing, condensed display type, purple brand system, product UI mockups</dd>
+          </dl>
+          <a href="https://radixhr.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">radixhr.com ↗</a>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/radix-ats-man.jpg" alt="RadixHR — ATS-Man, with great hiring comes great responsibility" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-truck.jpg" alt="RadixHR — you don’t have to carry HR alone" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-i-was-here-02.jpg" alt="RadixHR — I was here, I swear, geofenced check-ins" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-salary-cost.jpg" alt="RadixHR — their salary isn’t what they cost" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-resigned-clock.jpg" alt="RadixHR — an employee resigned, the clock just started" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-contract-search.jpg" alt="RadixHR — where’s that contract again?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-public-holiday.jpg" alt="RadixHR — made someone work a public holiday?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-overtime.jpg" alt="RadixHR — overtime approved before, not discovered after" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/radix-leave-pay.jpg" alt="RadixHR — someone’s going on leave, know their pay?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flowtrail" data-screen-label="Flowtrail AI" style="border-top:1px solid rgba(237,234,227,.1)">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">03 — Automation software</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Flowtrail AI</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Identity and launch campaign for an automation product, written and set in Malayalam. The campaign leans on motion metaphors — rocket, skate, butterfly — so the idea of work moving faster reads before a single word is.</p>
+          <p style="margin:14px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Setting Malayalam display type well is the craft story here: matching weight and rhythm to a Latin brand voice without either language looking like the afterthought.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Identity · Campaign · Malayalam typography</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Bilingual type setting, 3D key visual, print collateral</dd>
+          </dl>
+          <a href="https://flowtrail.ai/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">flowtrail.ai ↗</a>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/flowtrail-agents.jpg" alt="Flowtrail AI — Agents key visual" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/flowtrail-mal-rocket-snail.jpg" alt="Flowtrail AI — Malayalam campaign, rocket snail" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/flowtrail-mal-butterfly.jpg" alt="Flowtrail AI — Malayalam campaign, butterfly" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/flowtrail-mal-snail-skate.jpg" alt="Flowtrail AI — Malayalam campaign, snail on a skateboard" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/flowtrail-mal-office-robots.jpg" alt="Flowtrail AI — Malayalam campaign, the office of robots" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/flowtrail-free-consultation.jpg" alt="Flowtrail AI — get a free AI consultation for your business" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fitnux" data-screen-label="Fitnux" style="border-top:1px solid rgba(237,234,227,.1);background:#0A0A10">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">04 — Gym &amp; fitness</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Fitnux</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Mark, signage and a launch campaign for gym management software. The posts answer the questions an owner actually asks at closing time — who's inside, whose renewal lapsed, did last month make money — and answer each one with a screen.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Mark · Signage · Launch campaign</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Product UI in context, high-contrast sports photography, bold sans lockups</dd>
+          </dl>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/fitnux-built-to-move-floor.jpg" alt="Fitnux — built to move, gym floor lockup" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-who-owes-you-money.jpg" alt="Fitnux — who owes you money?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-one-screen-athlete.jpg" alt="Fitnux — one screen, your whole gym" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-renewals-dont-lapse.jpg" alt="Fitnux — renewals don’t lapse, they get forgotten" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-one-platform-every-moving-part.jpg" alt="Fitnux — one platform, every moving part" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-did-last-month-make-money.jpg" alt="Fitnux — did last month actually make money?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-monitor-in-one-place.jpg" alt="Fitnux — monitor your gym in one place" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-members-table.jpg" alt="Fitnux — one table: status, package, trainer, balance" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-one-screen-dashboard.jpg" alt="Fitnux — one screen, your whole gym dashboard" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-whats-your-goal.jpg" alt="Fitnux — what’s your gym’s main goal?" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-your-gym-needs-a-hero.jpg" alt="Fitnux — your gym needs a hero" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-spiderman-rooftop.jpg" alt="Fitnux — Spider-Man rooftop, gym on a phone" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/fitnux-fifa-champions-spain.jpg" alt="Fitnux — FIFA World Cup 2026, champions Spain" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="swad" data-screen-label="Swadh" style="border-top:1px solid rgba(237,234,227,.1)">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">05 — Food brand</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Swadh</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Identity, packaging and a Malayalam-first social line for a Kerala pickle brand. The food is shot close and warm — pathiri torn open, oil catching light on beef — and the copy talks the way the audience actually talks at a family table.</p>
+          <p style="margin:14px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Launches, Eid greetings and customer voices all run on the same grid, so a feed of one-offs still reads as one brand.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Identity · Packaging · Social</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Food art direction, Malayalam display type, label system</dd>
+          </dl>
+          <a href="https://www.instagram.com/swadh.foods" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">@swadh.foods ↗</a>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/swad-pathiri-beef.jpg" alt="Swadh — pathiri and beef pickle" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-mathi.jpg" alt="Swadh — ellaavarkkum nammale mathi" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-fish.jpg" alt="Swadh — fish pickle, the authentic taste" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-beetroot.jpg" alt="Swadh — beetroot pickle launch" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-leaf-beef-rice.jpg" alt="Swadh — beef pickle on a banana leaf" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-gift-box.jpg" alt="Swadh Foods — four-jar gift box" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-shopfront-craving.jpg" alt="Swadh — that big craving, corner shop" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-ramadan-combo.jpg" alt="Swadh — Ramadan special pickle combo" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-friends.jpg" alt="Swadh — we all have that one friend" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/swad-eid.jpg" alt="Swadh — Eid greeting, spice crescent" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="csill" data-screen-label="CSILL" style="border-top:1px solid rgba(237,234,227,.1);background:#0A0A10">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">06 — Learning &amp; life skills</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">CSILL</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Branding and campaign work for a life-skills institute. The women's day pair carries the idea best: one poster casts a cape in shadow behind a woman who needs no cape drawn on her; the other builds the word WOMEN in stone and lets four professionals hold it up.</p>
+          <p style="margin:14px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Alongside that sits the working half of the brief: Art Therapy in both Malayalam and English, the Aksharachirak education project, life-skill sessions, certificate ceremonies and an iftar meet. Different audiences, different languages, one institute — so the system had to hold brush-lettered festival energy and a formal certificate invitation without either looking borrowed.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Branding · Visual identity · Print</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Concept photography, set-built typography, brush lettering, bilingual campaign posters</dd>
+          </dl>
+          <a href="https://www.instagram.com/csill_india" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">@csill_india ↗</a>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/csill-she-leads-she-inspires.jpg" alt="CSILL — she leads, she inspires" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-national-womens-day.jpg" alt="CSILL — National Women’s Day" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-let-her-smile.jpg" alt="CSILL — let her smile" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-art-therapy-body-paint.jpg" alt="CSILL — Art Therapy, express heal transform" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-arty-therapy-mal.jpg" alt="CSILL — Arty Therapy, express heal transform" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-art-workshop-two-day.jpg" alt="CSILL — a two-day art workshop" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-arty-therapy-eng.jpg" alt="CSILL — Arty Therapy, Attappady" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-aksharachirak-inauguration.jpg" alt="CSILL — Aksharachirak, Bridging Education Ponnani" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-aksharachirak-speakers.jpg" alt="CSILL — Aksharachirak, second face inauguration" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-life-skill-programme.jpg" alt="CSILL — Bridging Education, life skill programme" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-certificate-vitharanam.jpg" alt="CSILL — certificate vitharanam" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/csill-iftar-meet.jpg" alt="CSILL — Iftar Meet, Lakeview Square Ponnani" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="assuffa" data-screen-label="Assuffa" style="border-top:1px solid rgba(237,234,227,.1)">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">07 — Education &amp; community</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Assuffa</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Mark and a full event kit for Bilbaa' Assuffa 2026 — stage key visual through to live score standings and team result cards. One template family had to survive being posted hourly during the fest without ever looking like a spreadsheet.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Mark · Campaign · Live event social</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Template systems, results typography, stage key visual</dd>
+          </dl>
+          <a href="https://www.instagram.com/assuffa_dars" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">@assuffa_dars ↗</a>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/b0a276c8-65b8-4494-843d-94c8894cf719.jpg" alt="Bilbaa’ Assuffa 2026 — Kalasha Kottu stage key visual" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/78ab04eb-4fa3-4771-a2c7-fe646f49104e.jpg" alt="Bilbaa’ Assuffa 2026 — overall champions, Team C" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/55ec7e5d-40ec-4302-94eb-b6ad8c2ae0fd.jpg" alt="Bilbaa’ Assuffa 2026 — overall second, Team B" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/f3b967d3-47ee-4099-9348-e7199b2d706a.jpg" alt="Bilbaa’ Assuffa 2026 — overall third, Team A" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/11123935-102e-4c1f-bb75-cc1f0f4a5fda.jpg" alt="Bilbaa’ Assuffa 2026 — after 60, live score standings" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="alsaada" data-screen-label="Al-Sa-Ada Leaders Academy" style="border-top:1px solid rgba(237,234,227,.1);background:#0A0A10">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">08 — Leadership &amp; life-skills school</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Al-Sa-Ada Leaders Academy</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Identity, web, social and merch for a leaders' academy working across Arabic, English and Malayalam. The blue-and-gold mark sits at the centre of a reading circle, gets set in Arabic calligraphy for Eid, and shrinks into a marker cap for exam season — one system, three registers.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Identity · Web · Social · Merch</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Trilingual lockups, Arabic calligraphy pairing, conceptual still life</dd>
+          </dl>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/alsaada-circle-of-readers.jpg" alt="Al-Sa-Ada Leaders Academy — circle of readers" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/alsaada-eid-mubarak.jpg" alt="Al-Sa-Ada Leaders Academy — Eid Mubarak" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/alsaada-time-to-win.jpg" alt="Al-Sa-Ada Leaders Academy — it’s time to win" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aiwa" data-screen-label="Aiwa Events &amp; Caterers" style="border-top:1px solid rgba(237,234,227,.1)">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">09 — Events &amp; catering</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Aiwa Events &amp; Caterers</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">A year-round Malayalam social line for a Thrissur caterer. The brief was never “show food” — it was to make someone planning a wedding feel the room already smells right. So the work is shot close and warm: a hand setting down a plate of ghee rice, steam reading as the logo, a brass pot on open fire.</p>
+          <p style="margin:14px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Festivals carry the same system into three registers — an Arabic-calligraphy crescent built from iftar dishes at Ramzan, a wooden moon and payasam pot at Eid, Santa with a plate at Christmas — so one caterer speaks to every household on their own occasion.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Identity application · Campaign · Festival social · Menu collateral</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Brand &amp; visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Food art direction, Malayalam display lettering, festival key visuals, illustration</dd>
+          </dl>
+          <a href="https://www.instagram.com/aiwa.events_" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">@aiwa.events_ ↗</a>
+        </div>
+        <div style="columns:170px 3;column-gap:12px">
+          <img src="assets/aiwa-cooked-in-silence.jpg" alt="Aiwa Events &amp; Caterers — cooked in silence, served with love" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-mood-one-constant.jpg" alt="Aiwa Events &amp; Caterers — for every craving, one constant" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-ramzan-mubarak.jpg" alt="Aiwa Events &amp; Caterers — Ramzan Mubarak, crescent of dishes" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-ruchikkoottu-village.jpg" alt="Aiwa Events &amp; Caterers — the tastes that tell a story" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-eid-ul-fitr.jpg" alt="Aiwa Events &amp; Caterers — Eid ul Fitr Mubarak" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-thalayilalla-bharam.jpg" alt="Aiwa Events &amp; Caterers — no weight on your head, only on the leaf" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-ruchi-vismayam.jpg" alt="Aiwa Events &amp; Caterers — lost in the wonder of taste" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-ruchikoottu-dum.jpg" alt="Aiwa Events &amp; Caterers — ruchikkoottu, the dum pot" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-pankuvekkunna-ruchi.jpg" alt="Aiwa Events &amp; Caterers — shared taste is the real strength" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-ramadan-iftar-menu.jpg" alt="Aiwa Events &amp; Caterers — Ramadan iftar menu" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-merry-christmas.jpg" alt="Aiwa Events &amp; Caterers — Merry Christmas" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+          <img src="assets/aiwa-aaswadichu-kazhikkam.jpg" alt="Aiwa Events &amp; Caterers — savour every favourite bite" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:10px;background:#101018">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tungsten" data-screen-label="Tungsten" style="border-top:1px solid rgba(237,234,227,.1);background:#0A0A10">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,6vw,64px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(22px,3vw,54px);align-items:start">
+        <div>
+          <p style="margin:0;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#00AEEF">10 — Design studio</p>
+          <h2 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(28px,3.6vw,52px);line-height:1.06;letter-spacing:-.025em">Tungsten</h2>
+          <p style="margin:16px 0 0;max-width:48ch;font-size:15px;line-height:1.8;color:rgba(237,234,227,.66);text-wrap:pretty">Poster and campaign work for a digital studio — the place where the type gets to lead. The Fuego piece sets a Kathakali face against heavy display letterforms, an argument that Kerala's visual language and contemporary poster design belong in the same frame rather than in separate folders.</p>
+          <dl style="margin:26px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:12.5px;line-height:1.6">
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Scope</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Campaign · Poster · Type</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Role</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Visual designer</dd>
+            <dt style="color:rgba(237,234,227,.42);letter-spacing:.1em;text-transform:uppercase;font-size:10px;padding-top:3px">Craft</dt>
+            <dd style="margin:0;color:rgba(237,234,227,.82)">Display typography, cultural imagery, poster composition</dd>
+          </dl>
+          <a href="https://www.instagram.com/tungstendigitalstudio" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;margin-top:22px;font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#EDEAE3;padding:11px 15px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px;transition:background .35s ease,color .35s ease" style-hover="background:#00AEEF;color:#06060A">@tungstendigitalstudio ↗</a>
+        </div>
+        <div>
+          <img src="assets/tungsten-fuego-poster.jpg" alt="Tungsten — Fuego, Kathakali type poster" loading="lazy" decoding="async" style="display:block;width:100%;max-width:460px;height:auto;border-radius:10px;background:#101018">
+        </div>
+      </div>
+      <p style="margin:22px 0 0;font-size:11.5px;letter-spacing:.02em;color:rgba(237,234,227,.38)">More of this set pending sharper exports.</p>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid rgba(237,234,227,.1)">
+    <div style="max-width:1560px;margin:0 auto;padding:clamp(36px,6vh,64px) clamp(18px,6vw,64px);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between">
+      <p style="margin:0;font-size:13px;color:rgba(237,234,227,.5)">Mohamad Iqbal — Brand &amp; visual designer</p>
+      <a href="Portfolio.dc.html" style="display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:12px 16px;min-height:44px;border:1px solid rgba(0,174,239,.5);border-radius:99px" style-hover="background:#00AEEF;color:#06060A">Back to the portfolio ↗</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+</body>
+</html>
